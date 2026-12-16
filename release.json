@@ -18,7 +18,7 @@
       "certificate_sha256": "04ef513ee38e7bf8f7263b9ff810033127ab15009711eda5e43ca4346baca8d2",
       "built_from": "Music-Ultra.apk (sha256 31fcec28...) with lib/arm64-v8a replaced by the 20 matching lib/armeabi-v7a libraries from YT-Music-Ultra-armeabi-v7a.apk (same YouTube Music 8.30.54, Cronet 140.0.7259.0). DEX and resources unchanged.",
       "phone_confirmed": true,
-      "phone_confirmed_scope": "launch on a 32-bit-only device (Galaxy A13 SM-A135F, LineageOS 21), no native library load errors",
+      "phone_confirmed_scope": "launch, sign-in, native search, bottom tab behavior and outline icons on a 32-bit-only device (Galaxy A13 SM-A135F, LineageOS 21)",
       "note": "Signed with a separate key. It cannot be installed as an update over the arm64 build, and the arm64 build cannot update over it."
     }
   ]
