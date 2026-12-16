@@ -6,5 +6,20 @@
   "label": "Music Ultra",
   "certificate_sha256": "0264ff06fdbe7aaa7f0995fa2c5ee2c0a645528cbc5ad26838d16f671fc81a04",
   "phone_confirmed": true,
-  "phone_confirmed_scope": "launch, native search, bottom tab behavior and final outline icons"
+  "phone_confirmed_scope": "launch, native search, bottom tab behavior and final outline icons",
+  "variants": [
+    {
+      "abi": "armeabi-v7a",
+      "asset": "Music-Ultra-armeabi-v7a.apk",
+      "sha256": "e58fa83bb4b9df326f4fb21296340e5bf576cc80359a3a96a00c9853260b01b9",
+      "bytes": 50447720,
+      "package": "app.rvx.android.apps.youtube.musix",
+      "version_name": "8.30.54",
+      "certificate_sha256": "04ef513ee38e7bf8f7263b9ff810033127ab15009711eda5e43ca4346baca8d2",
+      "built_from": "Music-Ultra.apk (sha256 31fcec28...) with lib/arm64-v8a replaced by the 20 matching lib/armeabi-v7a libraries from YT-Music-Ultra-armeabi-v7a.apk (same YouTube Music 8.30.54, Cronet 140.0.7259.0). DEX and resources unchanged.",
+      "phone_confirmed": true,
+      "phone_confirmed_scope": "launch on a 32-bit-only device (Galaxy A13 SM-A135F, LineageOS 21), no native library load errors",
+      "note": "Signed with a separate key. It cannot be installed as an update over the arm64 build, and the arm64 build cannot update over it."
+    }
+  ]
 }
