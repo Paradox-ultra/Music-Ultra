@@ -157,11 +157,48 @@ private fun FinishActions(
             Icon(MetrolistIcons.Outlined.SettingsBackupRestore, contentDescription = null)
             Text(stringResource(Res.string.onboarding_restore_backup), modifier = Modifier.padding(start = 10.dp))
         }
+        StartupPlaylistImportCard()
         Text(
             stringResource(Res.string.onboarding_settings_hint),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 12.dp),
         )
+    }
+}
+
+/**
+ * Optional, non-blocking playlist import summary on the final onboarding step.
+ * Never triggers authorization, network calls, or protected audio downloads automatically.
+ */
+@Composable
+private fun StartupPlaylistImportCard() {
+    androidx.compose.material3.Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "Bring your playlists to Music Ultra",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = "Optional — import anytime from Settings → Backup & Import. Your original playlists stay untouched.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "• Spotify — Connect via Spotify import (official login flow)\n" +
+                    "• Apple Music — Connect via Apple Music import\n" +
+                    "• JioSaavn — Link / file import (no official account API)",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
