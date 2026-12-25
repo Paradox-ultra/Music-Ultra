@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Music Ultra — Android Music App</title>
+  <meta name="description" content="Music Ultra is a fast, modern, open-source Android music player with smart offline playlist matching, missing-only downloads, and native Media3 playback." />
+  <meta name="theme-color" content="#0A0A0A" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Music Ultra — Android Music App" />
+  <meta property="og:description" content="Your music, effortlessly offline. One clean APK for Android with smart offline playlist matching and native playback." />
+  <meta property="og:image" content="assets/screen-home.png" />
+  <meta property="og:url" content="https://paradox-ultra.github.io/Music-Ultra/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Music Ultra — Android Music App" />
+  <meta name="twitter:description" content="Fast, modern, open-source Android music player with smart offline playlists and native Media3 playback." />
+  <meta name="twitter:image" content="assets/screen-home.png" />
+
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Music Ultra home">
+        <img src="assets/icon.png" alt="" width="30" height="30" class="brand-icon" />
+        <span class="brand-name">Music Ultra</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#experience">Experience</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/Paradox-ultra/Music-Ultra" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-primary js-download-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases/latest" aria-label="Download Music Ultra APK">
+          Download
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="#features">Features</a>
+        <a href="#experience">Experience</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/Paradox-ultra/Music-Ultra" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a class="btn btn-primary js-download-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases/latest">Download Music Ultra</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pills">
+            <span class="pill" id="hero-version">Loading latest release…</span>
+            <span class="pill pill-muted">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="live-download-count">—</span> downloads
+            </span>
+          </div>
+
+          <h1>Your music.<br />Effortlessly offline.</h1>
+          <p class="hero-lead">
+            Music Ultra is an open-source Android music app built around a clean, distraction-free interface, smart offline playlist matching, and seamless native playback.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg js-download-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases/latest" aria-label="Download latest Music Ultra Android APK">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span>Download Music Ultra</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/Paradox-ultra/Music-Ultra" target="_blank" rel="noopener noreferrer">
+              View on GitHub
+            </a>
+          </div>
+
+          <p class="hero-meta">
+            Android · One APK for all devices · Open source (GPL-3.0)
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-label="Music Ultra app preview">
+          <div class="phone phone-back-left">
+            <img src="assets/screen-downloads.png" alt="Music Ultra Downloads screen showing playlists sorted by offline tracks" loading="eager" width="540" height="1204" />
+          </div>
+          <div class="phone phone-front">
+            <img src="assets/screen-home.png" alt="Music Ultra Home screen with greeting, recent picks, Pick up next card, and floating navigation" loading="eager" width="540" height="1204" />
+          </div>
+          <div class="phone phone-back-right">
+            <img src="assets/screen-playlist.png" alt="Music Ultra offline playlist view with Play and Shuffle pills and real album artwork" loading="eager" width="540" height="1204" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Stats Strip -->
+    <section class="stats-strip" aria-label="Live release statistics">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-downloads">—</span>
+          <span class="stat-label">Total Downloads (Live)</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-version">—</span>
+          <span class="stat-label">Latest Release</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-size">—</span>
+          <span class="stat-label">APK Size</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-date">—</span>
+          <span class="stat-label">Last Updated</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2>Built for everyday listening.</h2>
+          <p class="section-sub">Focused on what actually matters when you open a music app: speed, clean layout, and offline songs that sit where they belong.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Clean, Music-First Home</h3>
+            <p>Time-aware greeting, quick filter pills, swipeable cover carousel, and a floating pill bar with a dedicated Downloads button.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>Smart Offline Playlists</h3>
+            <p>Scans readable audio already on your phone in place and automatically matches tracks into their native playlists — sorted with offline playlists on top.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+            <h3>Native In-App Playback</h3>
+            <p>Open any downloaded playlist to see real artwork with Play and Shuffle pills. Tap any track to play directly inside Music Ultra — no external app chooser.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h3>Missing-Only Downloads</h3>
+            <p>When a playlist is partly downloaded, the download button queues only the remaining missing tracks — never re-downloading songs you already have.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>Fast &amp; Responsive</h3>
+            <p>Optimized with R8 release compilation, lightweight image placeholders, and reduced scroll overhead so lists and playlists open cleanly on 60 Hz and high-refresh phones.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            </div>
+            <h3>Open Source (GPL-3.0)</h3>
+            <p>Built on the Metrolist Material 3 Expressive and Media3 engine. Full source code and release history are available openly on GitHub.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience / Real Screenshots -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Experience</p>
+          <h2>Real screens from the running app.</h2>
+          <p class="section-sub">Captured directly from Music Ultra on Android — no fabricated mockups.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <div class="gallery-frame">
+              <img src="assets/screen-home.png" alt="Music Ultra Home screen" loading="lazy" width="540" height="1204" />
+            </div>
+            <figcaption>Home &amp; Floating Nav</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-frame">
+              <img src="assets/screen-downloads.png" alt="Music Ultra Downloads hub with playlists sorted by offline count" loading="lazy" width="540" height="1204" />
+            </div>
+            <figcaption>Minimal Downloads Hub</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-frame">
+              <img src="assets/screen-playlist.png" alt="Music Ultra playlist screen with Play and Shuffle buttons" loading="lazy" width="540" height="1204" />
+            </div>
+            <figcaption>Playlist Play &amp; Shuffle</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-frame">
+              <img src="assets/screen-matched.png" alt="Music Ultra On device tab showing all phone music matched" loading="lazy" width="540" height="1204" />
+            </div>
+            <figcaption>All Phone Music Matched</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-frame">
+              <img src="assets/screen-splash.png" alt="Music Ultra pure black splash screen with white eighth-note icon" loading="lazy" width="540" height="1204" />
+            </div>
+            <figcaption>Minimal Launch Screen</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="download-panel">
+          <div class="download-main">
+            <p class="eyebrow">Download</p>
+            <h2>Get Music Ultra</h2>
+            <p class="section-sub">
+              One simple APK for Android devices. This page automatically fetches the latest release straight from GitHub whenever an update is published.
+            </p>
+
+            <div class="download-meta-grid">
+              <div>
+                <span class="meta-label">Version</span>
+                <span class="meta-value" id="dl-version">Fetching…</span>
+              </div>
+              <div>
+                <span class="meta-label">File</span>
+                <span class="meta-value" id="dl-filename">Music-Ultra.apk</span>
+              </div>
+              <div>
+                <span class="meta-label">Size</span>
+                <span class="meta-value" id="dl-size">—</span>
+              </div>
+              <div>
+                <span class="meta-label">Published</span>
+                <span class="meta-value" id="dl-date">—</span>
+              </div>
+            </div>
+
+            <div class="download-actions">
+              <a class="btn btn-primary btn-lg js-download-link" id="primary-download-btn" href="https://github.com/Paradox-ultra/Music-Ultra/releases/latest" aria-label="Download latest Music Ultra APK">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+                <span>Download Music Ultra</span>
+              </a>
+              <a class="btn btn-secondary btn-lg" id="releases-page-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases" target="_blank" rel="noopener noreferrer">
+                All Releases
+              </a>
+            </div>
+            <p class="download-note" id="download-status">Automatically synced with GitHub Releases.</p>
+          </div>
+
+          <div class="download-notes-card">
+            <h3>Latest Release Notes</h3>
+            <div class="release-notes-body" id="release-notes">
+              Loading release notes from GitHub…
+            </div>
+          </div>
+        </div>
+
+        <!-- Install Steps -->
+        <div class="install-steps">
+          <h3>How to install</h3>
+          <ol class="steps-grid">
+            <li>
+              <span class="step-num">1</span>
+              <strong>Download the APK</strong>
+              <p>Tap <em>Download Music Ultra</em> above to grab the latest release.</p>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <strong>Open the file</strong>
+              <p>Open the downloaded APK from your browser or Files app.</p>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <strong>Allow installation</strong>
+              <p>Review Android's install prompt and allow installing from that source if asked.</p>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <strong>Enjoy Music Ultra</strong>
+              <p>Finish installing, open the app, and allow audio access to organize your offline music.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-layout">
+        <div class="about-block">
+          <p class="eyebrow">About</p>
+          <h2>Open-source music listening, refined.</h2>
+          <p>
+            Music Ultra builds on the open-source Metrolist Kotlin &amp; Media3 foundation (licensed under GPL-3.0) with a redesigned Home screen, a minimal Downloads hub, smart in-place MediaStore matching, and native offline playlist playback.
+          </p>
+          <a class="text-link" href="https://github.com/Paradox-ultra/Music-Ultra" target="_blank" rel="noopener noreferrer">
+            Browse the source on GitHub →
+          </a>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>What is Music Ultra?</summary>
+            <p>Music Ultra is an Android music application focused on a clean dark interface, reliable playlist playback, and smart offline organization of your downloaded music.</p>
+          </details>
+          <details>
+            <summary>Do I need to pick a specific APK?</summary>
+            <p>No. Music Ultra ships as one single APK that works across supported Android devices. Just tap Download Music Ultra.</p>
+          </details>
+          <details>
+            <summary>How do I get future updates?</summary>
+            <p>This website pulls the latest release directly from GitHub Releases in real time. Whenever a new version is published, the download button and version details update automatically — just download and install over your existing app to keep your data.</p>
+          </details>
+          <details>
+            <summary>Where is the source code?</summary>
+            <p>The complete open-source repository (GPL-3.0) is hosted publicly at <a href="https://github.com/Paradox-ultra/Music-Ultra" target="_blank" rel="noopener noreferrer">github.com/Paradox-ultra/Music-Ultra</a>.</p>
+          </details>
+          <details>
+            <summary>Which Android versions are supported?</summary>
+            <p>Music Ultra targets modern Android (Android 7.0 / API 24 and newer, compiled with targetSdk 37).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/icon.png" alt="" width="28" height="28" class="brand-icon" />
+          <span class="brand-name">Music Ultra</span>
+        </a>
+        <p>Open-source Android music player with smart offline playlists and native Media3 playback.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>App</h4>
+        <a class="js-download-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases/latest">Download Music Ultra</a>
+        <a href="#features">Features</a>
+        <a href="#experience">Experience</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Project</h4>
+        <a href="https://github.com/Paradox-ultra/Music-Ultra" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://github.com/Paradox-ultra/Music-Ultra/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/metrolistgroup/metrolist" target="_blank" rel="noopener noreferrer">Upstream Metrolist</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Licensed under GPL-3.0 · Based on MetrolistGroup/Metrolist · Not affiliated with YouTube or Google.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
