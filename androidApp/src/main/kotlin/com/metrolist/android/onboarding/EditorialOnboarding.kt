@@ -141,6 +141,14 @@ private fun FinishActions(
         modifier = Modifier.fillMaxWidth().padding(top = 32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        androidx.compose.material3.Button(
+            onClick = onLogin,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            shapes = ButtonDefaults.shapes(),
+        ) {
+            Icon(MetrolistIcons.Outlined.Person, contentDescription = null)
+            Text(stringResource(Res.string.action_login), modifier = Modifier.padding(start = 10.dp))
+        }
         OutlinedButton(
             onClick = onRestore,
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
