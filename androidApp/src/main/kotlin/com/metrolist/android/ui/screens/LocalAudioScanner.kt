@@ -87,6 +87,7 @@ object LocalAudioScanner {
         context: Context,
         database: MusicDatabase,
         extraDownloadedSongIds: Map<String, List<String>> = emptyMap(),
+        verifiedDownloadedSongIds: Set<String> = emptySet(),
     ): DeviceScanResult =
         withContext(Dispatchers.IO) {
             val started = System.currentTimeMillis()
@@ -229,18 +230,25 @@ object LocalAudioScanner {
             for ((playlistId, trackIds) in playlistTrackIds) {
                 val matchedIds = LinkedHashSet<String>()
                 for (id in trackIds) {
-                    if (id in matchedBySongId) matchedIds.add(id)
+                    if (id in matchedBySongId || id in verifiedDownloadedSongIds) {
+                        matchedIds.add(id)
+                    }
                 }
                 // Check unmatched phone files specifically against this playlist's own tracks.
+                // Also allow matching a file already matched elsewhere if the same track lives in this playlist.
                 val playlistTracks = trackIds.mapNotNull { catalogById[it] }.distinctBy { it.id }
                 if (playlistTracks.isNotEmpty() && unmatched.isNotEmpty()) {
                     val plIndex = AudioMatchIndex(playlistTracks)
                     for (file in unmatched) {
-                        val hit = plIndex.match(file.displayName, file.title, file.artist)
-                        if (hit != null && hit !in matchedIds) {
-                            matchedIds.add(hit)
-                            matchedBySongId.putIfAbsent(hit, file.copy(matchedSongId = hit))
+                        val outcome = plIndex.matchWithReason(file.displayName, file.title, file.artist, playlistScoped = true)
+                        if (outcome != null && outcome.songId !in matchedIds) {
+                            matchedIds.add(outcome.songId)
+                            matchedBySongId.putIfAbsent(outcome.songId, file.copy(matchedSongId = outcome.songId))
                             matchedByPerPlaylist.add(file.uri)
+                            android.util.Log.d(
+                                "LocalAudioScanner",
+                                "playlistMatch pl=$playlistId file='${file.displayName}' artist='${file.artist}' -> id=${outcome.songId} (${outcome.method})",
+                            )
                         }
                     }
                 }
@@ -256,7 +264,8 @@ object LocalAudioScanner {
             }
             android.util.Log.d(
                 "LocalAudioScanner",
-                "scanned=${scanned.size} matched=${matchedBySongId.size} unmatched=${unmatched.size} " +
+                "scanned=${scanned.size} matchedMediaStore=${matchedBySongId.size} " +
+                    "verifiedDownloads=${verifiedDownloadedSongIds.size} unmatched=${unmatched.size} " +
                     "unmatchedSample=${unmatched.take(15).joinToString(" | ") { "${it.title} — ${it.artist}" }}",
             )
 
@@ -304,22 +313,33 @@ object LocalAudioScanner {
     }
 }
 
-private data class CatalogTrack(
+internal data class CatalogTrack(
     val id: String,
     val title: String,
     val artist: String,
 )
 
+data class MatchOutcome(
+    val songId: String,
+    val method: String,
+)
+
 /**
- * Exact conservative matching rules ported from YT Music Ultra's AudioMatchIndex.java.
+ * Exact deterministic matching rules for associating MediaStore audio with Music Ultra playlists.
+ *
+ * - Global pass (`playlistScoped = false`): conservative (requires ID, exact title+artist, or unique title with artist overlap).
+ * - Per-playlist pass (`playlistScoped = true`): allows unique base-title match when YouTube Music's
+ *   `- Topic` channel credits a different role (e.g. composer vs singer), while still rejecting
+ *   version/remix/live/slowed mismatches.
  */
-private class AudioMatchIndex(tracks: List<CatalogTrack>) {
+internal class AudioMatchIndex(tracks: List<CatalogTrack>) {
     private class Entry(
         val id: String,
         val title: String,
         val artist: String,
         val name: String,
         val baseName: String,
+        val versionTags: Set<String>,
         val titleWords: Set<String>,
         val artistWords: Set<String>,
     )
@@ -343,6 +363,7 @@ private class AudioMatchIndex(tracks: List<CatalogTrack>) {
                     artist = normArtist,
                     name = strippedName,
                     baseName = strippedBase,
+                    versionTags = versionTags(t.title),
                     titleWords = tokens(strippedName),
                     artistWords = artistTokens(normArtist),
                 )
@@ -360,15 +381,28 @@ private class AudioMatchIndex(tracks: List<CatalogTrack>) {
         filename: String?,
         title: String?,
         performer: String?,
-    ): String? {
+        playlistScoped: Boolean = false,
+    ): String? = matchWithReason(filename, title, performer, playlistScoped)?.songId
+
+    fun matchWithReason(
+        filename: String?,
+        title: String?,
+        performer: String?,
+        playlistScoped: Boolean = false,
+    ): MatchOutcome? {
         val file = filename.orEmpty()
+        val fileVersions = versionTags(title) + versionTags(file)
+
         val bracketMatcher = BRACKET_PATTERN.matcher(file)
-        if (bracketMatcher.find()) return bracketMatcher.group(1)
+        if (bracketMatcher.find()) {
+            val id = bracketMatcher.group(1)
+            if (id != null && (!playlistScoped || id in ids)) return MatchOutcome(id, "exact_bracket_id")
+        }
 
         val suffixMatcher = SUFFIX_PATTERN.matcher(file)
         if (suffixMatcher.find()) {
             val candidate = suffixMatcher.group(1)
-            if (candidate != null && candidate in ids) return candidate
+            if (candidate != null && candidate in ids) return MatchOutcome(candidate, "exact_suffix_id")
         }
 
         val t = clean(title)
@@ -381,7 +415,7 @@ private class AudioMatchIndex(tracks: List<CatalogTrack>) {
                     if (found != null && found != e.id) return null
                     found = e.id
                 }
-                if (found != null) return found
+                if (found != null) return MatchOutcome(found, "exact_title_artist")
             }
         }
 
@@ -390,7 +424,7 @@ private class AudioMatchIndex(tracks: List<CatalogTrack>) {
         if (same != null && same.size == 1) {
             val only = same[0]
             if (a.isEmpty() || a == "unknown" || only.artist.isEmpty() || artistOverlap(a, only.artist)) {
-                return only.id
+                return MatchOutcome(only.id, "unique_title_name")
             }
         } else if (same != null && same.size > 1) {
             found = null
@@ -400,36 +434,47 @@ private class AudioMatchIndex(tracks: List<CatalogTrack>) {
                     found = e.id
                 }
             }
-            if (found != null) return found
+            if (found != null) return MatchOutcome(found, "title_name_artist_overlap")
         }
 
         val wantBase = baseTitleName(title)
         val sameBase = if (wantBase.isEmpty()) null else baseNames[wantBase]
         if (sameBase != null && sameBase.size == 1) {
             val only = sameBase[0]
-            if (a.isEmpty() || a == "unknown" || only.artist.isEmpty() || artistOverlap(a, only.artist)) {
-                return only.id
+            val versionsCompatible = versionsCompatible(fileVersions, only.versionTags)
+            if (versionsCompatible && (a.isEmpty() || a == "unknown" || only.artist.isEmpty() || artistOverlap(a, only.artist))) {
+                return MatchOutcome(only.id, "unique_base_title_artist_ok")
+            }
+            // In a single playlist scope, YouTube Music's "- Topic" uploader often names the composer
+            // while the playlist credits the singer (e.g. Jeet Ganguly - Topic vs Arijit Singh).
+            if (playlistScoped && versionsCompatible) {
+                return MatchOutcome(only.id, "playlist_scoped_unique_base_title")
             }
         } else if (sameBase != null && sameBase.size > 1) {
+            val compatible = sameBase.filter { versionsCompatible(fileVersions, it.versionTags) }
             val overlapping =
-                sameBase.firstOrNull { a.isNotEmpty() && a != "unknown" && artistOverlap(a, it.artist) }
-            if (overlapping != null) return overlapping.id
-            return sameBase.first().id
+                compatible.filter { a.isNotEmpty() && a != "unknown" && artistOverlap(a, it.artist) }
+            if (overlapping.size == 1) return MatchOutcome(overlapping[0].id, "base_title_artist_overlap")
+            if (playlistScoped && compatible.size == 1) return MatchOutcome(compatible[0].id, "playlist_scoped_version_filtered_base_title")
         }
 
         if (want.isNotEmpty()) {
             val stemTokens = tokens(stripped(clean(file.replaceFirst(EXT_REGEX, "").replaceFirst(DUP_SUFFIX_REGEX, ""))))
             if (!stemTokens.containsAll(tokens(want))) return null
         }
-        return matchFilename(file)
+        return matchFilename(file, fileVersions)?.let { MatchOutcome(it, "filename_match") }
     }
 
-    private fun matchFilename(name: String): String? {
+    private fun matchFilename(
+        name: String,
+        fileVersions: Set<String>,
+    ): String? {
         val stem = clean(name.replaceFirst(EXT_REGEX, "").replaceFirst(DUP_SUFFIX_REGEX, "")).replaceFirst(LEADING_NUM_REGEX, "")
         if (stem.isEmpty()) return null
         val words = tokens(stem)
         var found: String? = null
         for (e in entries) {
+            if (!versionsCompatible(fileVersions, e.versionTags)) continue
             if (e.titleWords.isEmpty() || !words.containsAll(e.titleWords)) continue
             val rest = LinkedHashSet(words)
             rest.removeAll(e.titleWords)
@@ -504,6 +549,19 @@ private class AudioMatchIndex(tracks: List<CatalogTrack>) {
             val kept = tokens(cleaned).filterNot { it in DESCRIPTORS }
             return if (kept.isEmpty()) cleaned else kept.joinToString(" ")
         }
+
+        private val DISTINCT_VERSION_TAGS =
+            setOf("remix", "live", "cover", "acoustic", "karaoke", "mashup", "reprise", "unplugged", "lofi", "slowed", "reverb")
+
+        private fun versionTags(raw: String?): Set<String> {
+            if (raw.isNullOrEmpty()) return emptySet()
+            return tokens(clean(raw)).filter { it in DISTINCT_VERSION_TAGS }.toSet()
+        }
+
+        private fun versionsCompatible(
+            fileVersions: Set<String>,
+            trackVersions: Set<String>,
+        ): Boolean = fileVersions == trackVersions
 
         private fun baseTitleName(raw: String?): String {
             if (raw.isNullOrEmpty()) return ""

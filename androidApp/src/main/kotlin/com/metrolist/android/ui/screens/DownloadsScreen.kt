@@ -70,6 +70,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.DownloadQueueState
 import com.metrolist.android.playback.DownloadRequest
 import com.metrolist.android.playback.LocalPlayerConnection
@@ -127,6 +128,7 @@ fun DownloadsScreen(
 ) {
     val context = LocalContext.current
     val manager: SongDownloadManager = koinInject()
+    val audioCacheManager: AudioCacheManager = koinInject()
     val database: MusicDatabase = koinInject()
     val playerConnection = LocalPlayerConnection.current
     val libraryViewModel = remember(database) { LibraryViewModel(database) }
@@ -172,13 +174,38 @@ fun DownloadsScreen(
         libraryViewModel.shared.refresh()
     }
 
-    LaunchedEffect(database, libState.downloadedCollectionSongIds, scanTrigger) {
+    val completedDownloadCount =
+        remember(requests) { requests.count { it.state == DownloadQueueState.COMPLETED } }
+
+    LaunchedEffect(completedDownloadCount) {
+        libraryViewModel.shared.refresh()
+    }
+
+    LaunchedEffect(database, libState.downloadedCollectionSongIds, scanTrigger, completedDownloadCount) {
         isScanning = true
+        // Query verified durable KIND_DOWNLOAD entries (readSpanProbe = true) — never raw streaming cache.
+        val allCatalogIds =
+            libState.downloadedSongs.map { it.id }.toMutableSet().apply {
+                addAll(libState.downloadedCollectionSongIds.values.flatten())
+            }
+        val extraPlaylistIds =
+            runCatching { database.dao().libraryPlaylistsWithCounts() }
+                .getOrDefault(emptyList())
+                .map { it.playlist.id }
+        if (extraPlaylistIds.isNotEmpty()) {
+            runCatching { database.dao().playlistMembersByIds(extraPlaylistIds) }
+                .getOrDefault(emptyList())
+                .forEach { allCatalogIds.add(it.songId) }
+        }
+        val verifiedInternalDownloads =
+            runCatching { audioCacheManager.downloadedIds(allCatalogIds) }
+                .getOrDefault(emptySet())
         scanResult =
             LocalAudioScanner.scanAndMatch(
                 context = context,
                 database = database,
                 extraDownloadedSongIds = libState.downloadedCollectionSongIds,
+                verifiedDownloadedSongIds = verifiedInternalDownloads,
             )
         isScanning = false
     }
@@ -284,15 +311,39 @@ fun DownloadsScreen(
                                 Toast.makeText(context, "All ${allInPlaylist.size} songs already offline", Toast.LENGTH_SHORT).show()
                             }
                             else -> {
-                                scope.launch {
-                                    val queued = manager.downloadAll(missingSongs, playlistId = opened.id)
-                                    val msg =
-                                        if (queued > 0) {
-                                            "Downloading $queued missing ${if (queued == 1) "song" else "songs"}"
-                                        } else {
-                                            "Missing songs are already queued"
-                                        }
-                                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                // Deduplicate against in-flight requests so repeated taps never double-queue.
+                                val inFlightIds =
+                                    requests
+                                        .filter {
+                                            it.state == DownloadQueueState.QUEUED ||
+                                                it.state == DownloadQueueState.RUNNING
+                                        }.map { it.song.id }
+                                        .toSet()
+                                val toQueue = missingSongs.filter { it.id !in inFlightIds }.distinctBy { it.id }
+                                if (toQueue.isEmpty()) {
+                                    Toast.makeText(
+                                        context,
+                                        "${missingSongs.size} missing already in queue",
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                } else {
+                                    scope.launch {
+                                        // Pass playlistId = null so SongDownloadManager.enqueue() does NOT reject
+                                        // untracked playlists (line 444: manualPlaylistId !in readTrackedPlaylistIds()).
+                                        val queued = manager.downloadAll(toQueue, playlistId = null)
+                                        val names = toQueue.take(2).joinToString(", ") { it.title }
+                                        android.util.Log.d(
+                                            "DownloadsScreen",
+                                            "missingDownload pl=${opened.id} attempted=${toQueue.size} queued=$queued tracks=[${toQueue.joinToString { "${it.id}:${it.title}" }}]",
+                                        )
+                                        val msg =
+                                            when {
+                                                queued > 0 && toQueue.size == 1 -> "Downloading \"$names\""
+                                                queued > 0 -> "Downloading $queued missing songs ($names)"
+                                                else -> "Could not queue: $names"
+                                            }
+                                        Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                    }
                                 }
                             }
                         }
