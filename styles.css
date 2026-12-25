@@ -400,6 +400,7 @@ h1 {
 /* Sections */
 .section {
   padding: 76px 0;
+  scroll-margin-top: 72px;
 }
 
 .section-alt {
@@ -485,6 +486,244 @@ h2 {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Playlist Import Showcase */
+.import-flow-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+}
+
+@media (min-width: 820px) {
+  .import-flow-visual {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 32px;
+  }
+}
+
+.import-sources-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.source-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.import-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transform: rotate(90deg);
+}
+
+@media (min-width: 820px) {
+  .import-arrow {
+    transform: none;
+    flex-shrink: 0;
+  }
+}
+
+.import-dest-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: var(--warm-tint);
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.import-dest-icon {
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+}
+
+.import-dest-card strong {
+  display: block;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+}
+
+.import-dest-card span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.import-steps-grid {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 760px) {
+  .import-steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.import-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+
+.import-step h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.import-step p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.provider-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 640px) {
+  .provider-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .provider-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.provider-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.provider-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.provider-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.provider-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.provider-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.provider-card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.import-honesty-note {
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.import-cta-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+
+@media (min-width: 780px) {
+  .import-cta-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.import-cta-bar h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.import-cta-bar p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.import-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 /* Gallery */

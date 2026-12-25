@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Music Ultra — Android Music App</title>
-  <meta name="description" content="Music Ultra is a fast, modern, open-source Android music player with smart offline playlist matching, missing-only downloads, and native Media3 playback." />
+  <meta name="description" content="Music Ultra is a fast, modern, open-source Android music player with playlist import from Spotify, Apple Music, Deezer, Tidal, Amazon Music & CSV, smart offline playlist matching, and native Media3 playback." />
   <meta name="theme-color" content="#0A0A0A" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Music Ultra — Android Music App" />
-  <meta property="og:description" content="Your music, effortlessly offline. One clean APK for Android with smart offline playlist matching and native playback." />
+  <meta property="og:description" content="Your music, effortlessly offline. Bring playlists from Spotify, Apple Music, Deezer, Tidal, Amazon Music & CSV into one clean open-source Android app." />
   <meta property="og:image" content="assets/screen-home.png" />
   <meta property="og:url" content="https://paradox-ultra.github.io/Music-Ultra/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Music Ultra — Android Music App" />
-  <meta name="twitter:description" content="Fast, modern, open-source Android music player with smart offline playlists and native Media3 playback." />
+  <meta name="twitter:description" content="Open-source Android music player with playlist import, smart offline playlists, and native Media3 playback." />
   <meta name="twitter:image" content="assets/screen-home.png" />
 
   <link rel="icon" type="image/png" href="assets/icon.png" />
@@ -34,6 +34,7 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Primary">
+        <a href="#import">Import</a>
         <a href="#features">Features</a>
         <a href="#experience">Experience</a>
         <a href="#download">Download</a>
@@ -53,6 +54,7 @@
 
     <div class="mobile-menu" id="mobile-menu" hidden>
       <nav aria-label="Mobile navigation">
+        <a href="#import">Playlist Import</a>
         <a href="#features">Features</a>
         <a href="#experience">Experience</a>
         <a href="#download">Download</a>
@@ -79,7 +81,7 @@
 
           <h1>Your music.<br />Effortlessly offline.</h1>
           <p class="hero-lead">
-            Music Ultra is an open-source Android music app built around a clean, distraction-free interface, smart offline playlist matching, and seamless native playback.
+            Music Ultra is an open-source Android music app with a clean interface, smart offline playlist matching, and seamless native playback. Bring your playlists from Spotify, Apple Music, Deezer, Tidal, Amazon Music, or CSV files.
           </p>
 
           <div class="hero-ctas">
@@ -137,8 +139,129 @@
       </div>
     </section>
 
+    <!-- Playlist Import Showcase -->
+    <section class="section" id="import">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Playlist Import</p>
+          <h2>Your playlists. All in one place.</h2>
+          <p class="section-sub">
+            Switch to Music Ultra without starting over. Bring existing playlists from supported services or CSV files straight into your Music Ultra library.
+          </p>
+        </div>
+
+        <div class="import-flow-visual" aria-label="How supported music services flow into Music Ultra">
+          <div class="import-sources-cluster">
+            <span class="source-pill">Spotify</span>
+            <span class="source-pill">Apple Music</span>
+            <span class="source-pill">Deezer</span>
+            <span class="source-pill">Tidal</span>
+            <span class="source-pill">Amazon Music</span>
+            <span class="source-pill">CSV / Text</span>
+          </div>
+          <div class="import-arrow" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+          <div class="import-dest-card">
+            <img src="assets/icon.png" alt="" width="36" height="36" class="import-dest-icon" />
+            <div>
+              <strong>Music Ultra Library</strong>
+              <span>Matched metadata · Ready to play</span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="import-steps-grid">
+          <li class="import-step">
+            <span class="step-num">1</span>
+            <h3>Choose your source</h3>
+            <p>Select a supported service inside the Music Ultra Android app, paste a playlist link, or pick a CSV / text file.</p>
+          </li>
+          <li class="import-step">
+            <span class="step-num">2</span>
+            <h3>Sign in or select playlists</h3>
+            <p>Use the in-app login flow or share a playlist link, then choose the playlists you want to bring across.</p>
+          </li>
+          <li class="import-step">
+            <span class="step-num">3</span>
+            <h3>Match &amp; save to your library</h3>
+            <p>Music Ultra imports playlist metadata, matches tracks where available, flags any unmatched items for review, and adds the playlist to your library.</p>
+          </li>
+        </ol>
+
+        <div class="provider-grid" aria-label="Supported import sources">
+          <article class="provider-card">
+            <div class="provider-card-head">
+              <h3>Spotify</h3>
+              <span class="provider-badge">Login &amp; Link</span>
+            </div>
+            <p>In-app session sign-in or public playlist / album URL import (<code>open.spotify.com</code> and URIs).</p>
+          </article>
+
+          <article class="provider-card">
+            <div class="provider-card-head">
+              <h3>Apple Music</h3>
+              <span class="provider-badge">Login &amp; Link</span>
+            </div>
+            <p>In-app session sign-in or <code>music.apple.com</code> playlist link import with metadata matching.</p>
+          </article>
+
+          <article class="provider-card">
+            <div class="provider-card-head">
+              <h3>Deezer</h3>
+              <span class="provider-badge">Login &amp; Link</span>
+            </div>
+            <p>In-app account login or playlist link import directly through the unified importer.</p>
+          </article>
+
+          <article class="provider-card">
+            <div class="provider-card-head">
+              <h3>Tidal</h3>
+              <span class="provider-badge">Login &amp; Link</span>
+            </div>
+            <p>In-app account login or <code>tidal.com</code> playlist link import with automatic track matching.</p>
+          </article>
+
+          <article class="provider-card">
+            <div class="provider-card-head">
+              <h3>Amazon Music</h3>
+              <span class="provider-badge">Login &amp; Link</span>
+            </div>
+            <p>In-app account login or supported playlist link import into your Music Ultra library.</p>
+          </article>
+
+          <article class="provider-card">
+            <div class="provider-card-head">
+              <h3>CSV / Text File</h3>
+              <span class="provider-badge">File Import</span>
+            </div>
+            <p>Import local CSV files or pasted track lists with smart column detection for title, artist, album, and URL.</p>
+          </article>
+        </div>
+
+        <p class="import-honesty-note">
+          Playlist import transfers metadata only — it never downloads protected audio files from other services. Some tracks may remain unmatched depending on catalog availability. Native JioSaavn import is not yet implemented in Music Ultra.
+        </p>
+
+        <div class="import-cta-bar">
+          <div>
+            <h3>Ready to bring your playlists along?</h3>
+            <p>Download Music Ultra and import your playlists right from the Android app.</p>
+          </div>
+          <div class="import-cta-actions">
+            <a class="btn btn-primary btn-lg js-download-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases/latest" aria-label="Download Music Ultra APK">
+              <span>Download Music Ultra</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/Paradox-ultra/Music-Ultra" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Features -->
-    <section class="section" id="features">
+    <section class="section section-alt" id="features">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Features</p>
@@ -189,6 +312,15 @@
 
           <article class="card">
             <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+            </div>
+            <h3>Playlist Import</h3>
+            <p>Bring playlists from Spotify, Apple Music, Deezer, Tidal, Amazon Music, or CSV files and match tracks straight into your library.</p>
+            <a class="card-link" href="#import">Explore import →</a>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
             </div>
             <h3>Open Source (GPL-3.0)</h3>
@@ -199,7 +331,7 @@
     </section>
 
     <!-- Experience / Real Screenshots -->
-    <section class="section section-alt" id="experience">
+    <section class="section" id="experience">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Experience</p>
@@ -243,7 +375,7 @@
     </section>
 
     <!-- Download Section -->
-    <section class="section" id="download">
+    <section class="section section-alt" id="download">
       <div class="container">
         <div class="download-panel">
           <div class="download-main">
@@ -326,7 +458,7 @@
     </section>
 
     <!-- About & FAQ -->
-    <section class="section section-alt" id="faq">
+    <section class="section" id="faq">
       <div class="container faq-layout">
         <div class="about-block">
           <p class="eyebrow">About</p>
@@ -343,6 +475,18 @@
           <details open>
             <summary>What is Music Ultra?</summary>
             <p>Music Ultra is an Android music application focused on a clean dark interface, reliable playlist playback, and smart offline organization of your downloaded music.</p>
+          </details>
+          <details>
+            <summary>Can I import my playlists from other music services?</summary>
+            <p>Yes. Music Ultra includes a built-in importer inside the Android app supporting Spotify, Apple Music, Deezer, Tidal, and Amazon Music (via in-app sign-in or playlist links), as well as local CSV and pasted text lists. Native JioSaavn import is not implemented yet.</p>
+          </details>
+          <details>
+            <summary>Does importing a playlist download all the songs?</summary>
+            <p>No. Playlist import brings over playlist metadata and matches tracks into your Music Ultra library. It does not pull protected audio files from other services — offline audio downloading is a separate action inside the app.</p>
+          </details>
+          <details>
+            <summary>Will every imported song match automatically?</summary>
+            <p>Most tracks match automatically when available in the catalog, while any tracks that cannot be matched are reported so you can review them. You can also skip import during setup and return to it later in the app.</p>
           </details>
           <details>
             <summary>Do I need to pick a specific APK?</summary>
@@ -379,6 +523,7 @@
       <div class="footer-links">
         <h4>App</h4>
         <a class="js-download-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases/latest">Download Music Ultra</a>
+        <a href="#import">Playlist Import</a>
         <a href="#features">Features</a>
         <a href="#experience">Experience</a>
         <a href="#faq">FAQ</a>
