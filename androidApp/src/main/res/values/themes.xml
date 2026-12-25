@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Metrolist.Starting" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/music_ultra_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@android:color/black</item>
+        <item name="windowSplashScreenAnimationDuration">450</item>
+        <item name="postSplashScreenTheme">@style/Theme.Metrolist</item>
+    </style>
+    <style name="Theme.Metrolist" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/startup_background</item>
+        <item name="android:colorBackground">@color/startup_background</item>
+    </style>
+</resources>
