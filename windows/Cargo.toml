@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/music-ultra-core",
+    "crates/music-ultra-audio",
+    "crates/music-ultra-app",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

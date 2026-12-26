@@ -1,0 +1,22 @@
+[package]
+name = "music-ultra-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "MusicUltra"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.31"
+egui = "0.31"
+env_logger = "0.11"
+log = "0.4"
+music-ultra-audio = { path = "../music-ultra-audio" }
+music-ultra-core = { path = "../music-ultra-core" }
+rand = "0.8"
+rfd = "0.15"
+
+[lints]
+workspace = true
