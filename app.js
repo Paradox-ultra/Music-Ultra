@@ -110,10 +110,17 @@
       if (latestRes.ok) latest = await latestRes.json();
 
       let totalDownloads = 0;
+      let windowsRelease = null;
       if (allRes.ok) {
         const all = await allRes.json();
         if (Array.isArray(all)) {
           if (!latest && all.length > 0) latest = all[0];
+          windowsRelease = all.find(
+            (rel) =>
+              (rel.tag_name && rel.tag_name.toLowerCase().startsWith("windows-")) ||
+              (Array.isArray(rel.assets) &&
+                rel.assets.some((a) => a.name && a.name.toLowerCase().endsWith(".exe")))
+          ) || null;
           for (const rel of all) {
             if (!Array.isArray(rel.assets)) continue;
             for (const asset of rel.assets) {
@@ -123,6 +130,31 @@
             }
           }
         }
+      }
+
+      if (windowsRelease) {
+        const winTag = windowsRelease.tag_name || windowsRelease.name || "windows-v1.0.0";
+        const exeAsset = Array.isArray(windowsRelease.assets)
+          ? windowsRelease.assets.find((a) => a.name && a.name.toLowerCase().endsWith(".exe"))
+          : null;
+        const winUrl = exeAsset?.browser_download_url || windowsRelease.html_url || RELEASES_URL;
+        setText("win-version", winTag);
+        setText("win-filename", exeAsset ? exeAsset.name : "MusicUltra-Windows-x64.exe");
+        setText("win-size", exeAsset ? formatBytes(exeAsset.size) : "—");
+        setText("win-date", formatDate(windowsRelease.published_at || windowsRelease.created_at));
+        const winBtn = document.getElementById("win-download-btn");
+        if (winBtn) {
+          winBtn.setAttribute("href", winUrl);
+          if (exeAsset) winBtn.setAttribute("download", exeAsset.name);
+        }
+        const winRelLink = document.getElementById("win-release-link");
+        if (winRelLink && windowsRelease.html_url) {
+          winRelLink.setAttribute("href", windowsRelease.html_url);
+        }
+        setText(
+          "win-status",
+          `Synced live from GitHub Releases (${winTag}) · Unsigned x64 EXE · ARM64 pending MSVC ARM64 Build Tools.`
+        );
       }
 
       if (totalDownloads >= 0 && (allRes.ok || latestRes.ok)) {
