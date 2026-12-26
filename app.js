@@ -138,22 +138,15 @@
           ? windowsRelease.assets.find((a) => a.name && a.name.toLowerCase().endsWith(".exe"))
           : null;
         const winUrl = exeAsset?.browser_download_url || windowsRelease.html_url || RELEASES_URL;
-        setText("win-version", winTag);
-        setText("win-filename", exeAsset ? exeAsset.name : "MusicUltra-Windows-x64.exe");
-        setText("win-size", exeAsset ? formatBytes(exeAsset.size) : "—");
-        setText("win-date", formatDate(windowsRelease.published_at || windowsRelease.created_at));
-        const winBtn = document.getElementById("win-download-btn");
-        if (winBtn) {
-          winBtn.setAttribute("href", winUrl);
-          if (exeAsset) winBtn.setAttribute("download", exeAsset.name);
-        }
-        const winRelLink = document.getElementById("win-release-link");
-        if (winRelLink && windowsRelease.html_url) {
-          winRelLink.setAttribute("href", windowsRelease.html_url);
-        }
+        const winName = exeAsset ? exeAsset.name : "MusicUltra-Windows-x64.exe";
+        const winSize = exeAsset ? formatBytes(exeAsset.size) : "—";
+        document.querySelectorAll(".js-windows-download-link").forEach((link) => {
+          link.setAttribute("href", winUrl);
+          if (exeAsset) link.setAttribute("download", exeAsset.name);
+        });
         setText(
           "win-status",
-          `Synced live from GitHub Releases (${winTag}) · Unsigned x64 EXE · ARM64 pending MSVC ARM64 Build Tools.`
+          `Windows: ${winName} (${winSize} · ${winTag} · unsigned native Rust x64 · ARM64 pending).`
         );
       }
 

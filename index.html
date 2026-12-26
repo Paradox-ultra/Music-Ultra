@@ -91,10 +91,15 @@
                 <path d="m7 10 5 5 5-5" />
                 <path d="M5 21h14" />
               </svg>
-              <span>Download Music Ultra</span>
+              <span>Download Android</span>
             </a>
-            <a class="btn btn-secondary btn-lg" href="https://github.com/Paradox-ultra/Music-Ultra" target="_blank" rel="noopener noreferrer">
-              View on GitHub
+            <a class="btn btn-secondary btn-lg js-windows-download-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases/tag/windows-v1.0.0" aria-label="Download Music Ultra for Windows x64">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span>Download Windows</span>
             </a>
           </div>
 
@@ -405,82 +410,31 @@
             </div>
 
             <div class="download-actions">
-              <a class="btn btn-primary btn-lg js-download-link" id="primary-download-btn" href="https://github.com/Paradox-ultra/Music-Ultra/releases/latest" aria-label="Download latest Music Ultra APK">
+              <a class="btn btn-primary btn-lg js-download-link" id="primary-download-btn" href="https://github.com/Paradox-ultra/Music-Ultra/releases/latest" aria-label="Download latest Music Ultra Android APK">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12" />
                   <path d="m7 10 5 5 5-5" />
                   <path d="M5 21h14" />
                 </svg>
-                <span>Download Music Ultra</span>
+                <span>Download Android</span>
               </a>
-              <a class="btn btn-secondary btn-lg" id="releases-page-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases" target="_blank" rel="noopener noreferrer">
-                All Releases
+              <a class="btn btn-secondary btn-lg js-windows-download-link" id="win-download-btn" href="https://github.com/Paradox-ultra/Music-Ultra/releases/tag/windows-v1.0.0" aria-label="Download Music Ultra for Windows x64">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+                <span>Download Windows</span>
               </a>
             </div>
             <p class="download-note" id="download-status">Automatically synced with GitHub Releases.</p>
+            <p class="download-note" id="win-status">Windows: MusicUltra-Windows-x64.exe (12.3 MB · unsigned native Rust x64 · ARM64 pending).</p>
           </div>
 
           <div class="download-notes-card">
             <h3>Latest Release Notes</h3>
             <div class="release-notes-body" id="release-notes">
               Loading release notes from GitHub…
-            </div>
-          </div>
-        </div>
-
-        <!-- Windows PC Build Panel -->
-        <div class="download-panel" id="download-windows" style="margin-top: 28px;">
-          <div class="download-main">
-            <p class="eyebrow">Desktop · Windows PC</p>
-            <h2>Music Ultra for Windows</h2>
-            <p class="section-sub">
-              Native Rust desktop edition powered by <code>eframe</code>/<code>egui</code>, WASAPI audio, 5-band parametric EQ, bundled SQLite, and Windows DPAPI secret storage. Zero Electron, zero WebView2, zero emulator.
-            </p>
-
-            <div class="download-meta-grid">
-              <div>
-                <span class="meta-label">Version</span>
-                <span class="meta-value" id="win-version">windows-v1.0.0</span>
-              </div>
-              <div>
-                <span class="meta-label">File</span>
-                <span class="meta-value" id="win-filename">MusicUltra-Windows-x64.exe</span>
-              </div>
-              <div>
-                <span class="meta-label">Size</span>
-                <span class="meta-value" id="win-size">12.3 MB</span>
-              </div>
-              <div>
-                <span class="meta-label">Published</span>
-                <span class="meta-value" id="win-date">—</span>
-              </div>
-            </div>
-
-            <div class="download-actions">
-              <a class="btn btn-primary btn-lg" id="win-download-btn" href="https://github.com/Paradox-ultra/Music-Ultra/releases/tag/windows-v1.0.0" aria-label="Download Music Ultra for Windows x64">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3v12" />
-                  <path d="m7 10 5 5 5-5" />
-                  <path d="M5 21h14" />
-                </svg>
-                <span>Download Windows (x64)</span>
-              </a>
-              <a class="btn btn-secondary btn-lg" id="win-release-link" href="https://github.com/Paradox-ultra/Music-Ultra/releases/tag/windows-v1.0.0" target="_blank" rel="noopener noreferrer">
-                Release Page
-              </a>
-            </div>
-            <p class="download-note" id="win-status">Standalone unsigned x64 EXE · SmartScreen may show an unknown-publisher warning. ARM64 build pending MSVC ARM64 Build Tools.</p>
-          </div>
-
-          <div class="download-notes-card">
-            <h3>Windows Highlights</h3>
-            <div class="release-notes-body" id="win-release-notes">
-              <ul>
-                <li><strong>Local Library &amp; WASAPI:</strong> FLAC, ALAC, WAV/PCM, AIFF, MP3, AAC/M4A &amp; Vorbis.</li>
-                <li><strong>5-Band Parametric EQ:</strong> Preamp, bypass, and soft clipping protection.</li>
-                <li><strong>Providers:</strong> Internet Archive public FLAC catalog + HTTPS Navidrome/Subsonic (DPAPI).</li>
-                <li><strong>Downloads:</strong> Atomic HTTPS-only <code>.part</code> &rarr; rename under <code>%LOCALAPPDATA%\MusicUltra</code>.</li>
-              </ul>
             </div>
           </div>
         </div>
